@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Compile Errors: The Bit Loom - a calm Binairo binary parity logic puzzle for iPhone and iPad. Every row and column needs equal zeros and ones with no three equal in a row. 90 patterns in six chapters plus 366 daily weaves. Offline, premium, no ads, no in-app purchases.">
+<title>The Bit Loom - A Binary Parity Logic Puzzle</title>
+<link rel="icon" href="web/icon.png">
+<style>
+  @font-face { font-family:"Loom Lato"; src:url("web/fonts/Lato-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  @font-face { font-family:"Loom Lato"; src:url("web/fonts/Lato-Bold.ttf") format("truetype"); font-weight:700; font-display:swap; }
+  @font-face { font-family:"Loom Lato"; src:url("web/fonts/Lato-Black.ttf") format("truetype"); font-weight:900; font-display:swap; }
+  @font-face { font-family:"Loom Mono"; src:url("web/fonts/ShareTechMono-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  :root { --bg:#231b2b; --bg2:#2b2033; --panel:rgba(48,36,60,.94); --panel2:rgba(62,47,79,.86); --line:#6d587c;
+    --paper:#f1e6d0; --paper-hi:#fbf2dc; --gold:#d7a246; --gold-hi:#f3d38c; --gold-dk:#805f24; --blue:#4f78a8; --blue-hi:#8ec3f0;
+    --red:#c75b4a; --red-hi:#f08a78; --ink:#1e1724; --text:#f1e6d0; --muted:#cdbfd0; --dim:#b3a4bd; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:"Loom Lato",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.65; -webkit-font-smoothing:antialiased; }
+  a { color:var(--gold-hi); text-decoration:none; } a:hover { text-decoration:underline; }
+  .bg-wrap { position:fixed; inset:0; z-index:-2; pointer-events:none; background:
+    radial-gradient(740px 520px at 82% 0%, rgba(215,162,70,.16), transparent 64%),
+    radial-gradient(620px 520px at 4% 24%, rgba(79,120,168,.22), transparent 66%),
+    radial-gradient(760px 520px at 86% 78%, rgba(199,91,74,.13), transparent 68%),
+    linear-gradient(180deg, #191122 0%, #2f2140 54%, #1a1223 100%); }
+  .warp { position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.58; background-image:
+    repeating-linear-gradient(0deg, rgba(241,230,208,.045) 0 1px, transparent 1px 56px),
+    repeating-linear-gradient(90deg, rgba(142,195,240,.050) 0 1px, transparent 1px 88px); }
+  .flecks { position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.72; background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, rgba(241,230,208,.8), transparent 100%),
+    radial-gradient(1.2px 1.2px at 84% 12%, rgba(215,162,70,.8), transparent 100%),
+    radial-gradient(1.6px 1.6px at 72% 34%, rgba(241,230,208,.6), transparent 100%),
+    radial-gradient(1.2px 1.2px at 18% 62%, rgba(142,195,240,.65), transparent 100%),
+    radial-gradient(1.5px 1.5px at 92% 72%, rgba(241,230,208,.7), transparent 100%),
+    radial-gradient(1.2px 1.2px at 8% 88%, rgba(215,162,70,.65), transparent 100%); }
+  .wrap { max-width:1140px; margin:0 auto; padding:0 22px; }
+  header.site { position:sticky; top:0; z-index:20; background:rgba(27,18,35,.94); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
+  header.site .wrap { display:flex; align-items:center; gap:18px; min-height:64px; }
+  .brand { display:flex; align-items:center; gap:11px; font-weight:900; letter-spacing:.06em; color:var(--text); font-family:"Loom Mono",monospace; }
+  .brand img { width:38px; height:38px; border-radius:10px; border:1px solid var(--line); box-shadow:0 0 18px rgba(215,162,70,.24); }
+  .brand span small { display:block; font-size:9px; letter-spacing:.2em; color:var(--gold-hi); font-weight:400; font-family:"Loom Mono",monospace; }
+  nav.top { margin-left:auto; display:flex; flex-wrap:wrap; gap:6px 20px; font-size:12px; letter-spacing:.08em; font-family:"Loom Mono",monospace; }
+  nav.top a { color:var(--muted); text-transform:uppercase; } nav.top a:hover { color:var(--gold-hi); text-decoration:none; }
+  .hero { display:grid; grid-template-columns:1.04fr .96fr; gap:44px; align-items:center; padding:68px 22px 50px; }
+  .kicker { display:inline-flex; align-items:center; gap:10px; font-family:"Loom Mono",monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold-hi); }
+  .kicker::before { content:""; width:28px; height:3px; background:var(--gold); }
+  h1.title { margin:16px 0 4px; font-size:clamp(56px,8.2vw,102px); line-height:.86; letter-spacing:.005em; font-weight:900; color:#fff8e8; text-shadow:0 0 36px rgba(215,162,70,.22); }
+  h1.title span { display:block; color:var(--gold-hi); }
+  .tag-line { display:flex; align-items:center; gap:9px; margin:18px 0 10px; font-family:"Loom Mono",monospace; font-size:12px; letter-spacing:.06em; color:var(--paper-hi); }
+  .tag-line i { width:9px; height:9px; border-radius:50%; background:var(--gold); box-shadow:0 0 14px var(--gold); display:inline-block; }
+  .lede { margin:0 0 22px; max-width:620px; color:#ebe3ee; font-size:17px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 24px; padding:0; list-style:none; }
+  .chips li { border:1px solid var(--line); background:rgba(48,36,60,.86); padding:5px 12px; font-family:"Loom Mono",monospace; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--text); }
+  .chips li.b { border-color:rgba(142,195,240,.68); color:#cfe6fb; } .chips li.r { border-color:rgba(240,138,120,.62); color:#ffc8bc; } .chips li.g { border-color:rgba(215,162,70,.74); color:var(--gold-hi); }
+  .actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .btn { display:inline-block; padding:12px 22px; font-family:"Loom Mono",monospace; font-weight:400; letter-spacing:.08em; text-transform:uppercase; font-size:13px; border:1px solid var(--gold); }
+  .btn.primary { background:var(--gold); color:#231b2b; border-color:var(--gold); box-shadow:0 0 26px rgba(215,162,70,.22); }
+  .btn.ghost { color:var(--gold-hi); background:rgba(215,162,70,.07); }
+  .btn:hover { text-decoration:none; transform:translateY(-1px); }
+  .soon { font-family:"Loom Mono",monospace; font-size:11px; color:var(--muted); letter-spacing:.04em; margin-top:16px; }
+  .hero-art { position:relative; display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:end; }
+  .hero-art::before { content:""; position:absolute; inset:6% -7%; background:radial-gradient(circle, rgba(215,162,70,.20), rgba(79,120,168,.20) 55%, transparent 73%); filter:blur(24px); }
+  .hero-art img { position:relative; width:100%; height:auto; display:block; border-radius:14px; border:1px solid rgba(215,162,70,.64); box-shadow:0 0 0 1px rgba(241,230,208,.14), 0 22px 54px rgba(0,0,0,.7); }
+  .hero-art img.shift { margin-bottom:32px; border-color:rgba(142,195,240,.62); }
+  .loom-mark { position:absolute; left:50%; top:42%; transform:translate(-50%,-50%); z-index:2; width:106px; height:78px; border-radius:18px; display:grid; grid-template-columns:1fr 1fr; gap:9px; padding:11px; background:var(--paper); border:3px solid var(--gold); box-shadow:0 0 34px rgba(215,162,70,.45), 0 12px 34px rgba(0,0,0,.55); }
+  .loom-mark b { display:grid; place-items:center; font-family:"Loom Lato",sans-serif; font-weight:900; font-size:20px; line-height:1; color:var(--ink); }
+  .loom-mark b.zero { border-radius:50%; background:#f7efdd; border:3px solid var(--blue); color:#243f5f; }
+  .loom-mark b.one { border-radius:50%; background:var(--red); border:2px solid var(--red-hi); color:#fff8e8; }
+  section { padding:54px 22px; }
+  .section-head { margin-bottom:24px; }
+  .section-head .eyebrow { font-family:"Loom Mono",monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold-hi); }
+  h2 { margin:8px 0 8px; font-size:clamp(30px,4.3vw,48px); line-height:1.04; letter-spacing:.01em; font-weight:900; color:#fff8e8; }
+  .section-head p { margin:0; color:var(--muted); max-width:880px; font-size:16px; }
+  .panel { border:1px solid var(--line); background:var(--panel); border-radius:4px; padding:22px; box-shadow:0 18px 50px rgba(0,0,0,.3); position:relative; }
+  .panel::before { content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--gold); opacity:.9; }
+  .loop { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .loop .panel h3 { margin:0 0 6px; font-size:19px; color:var(--paper-hi); } .loop .panel p { margin:0; color:#ebe3ee; font-size:15px; }
+  .loop .num { font-family:"Loom Mono",monospace; display:inline-block; padding:2px 7px; color:#231b2b; background:var(--gold); font-size:13px; margin-bottom:10px; }
+  .rule-strip { margin-top:20px; border:1px solid var(--line); background:linear-gradient(90deg, rgba(241,230,208,.98), rgba(241,230,208,.91)); color:var(--ink); padding:20px 24px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; position:relative; overflow:hidden; }
+  .rule-strip::before { content:""; position:absolute; left:34px; top:0; bottom:0; width:2px; background:rgba(128,95,36,.55); }
+  .rule-strip .eq { font-family:"Loom Mono",monospace; font-size:clamp(20px,3vw,30px); letter-spacing:.03em; padding-left:24px; }
+  .rule-strip .eq b { color:#315f91; }
+  .rule-strip small { font-family:"Loom Mono",monospace; font-size:11px; letter-spacing:.08em; color:#493a52; text-transform:uppercase; }
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:38px; align-items:center; }
+  .copy h3 { margin:0 0 10px; font-size:clamp(24px,3vw,34px); line-height:1.1; color:#fff8e8; }
+  .copy p { color:#ebe3ee; margin:0 0 14px; } .copy ul { margin:0 0 18px; padding-left:20px; color:#ebe3ee; } .copy li { margin-bottom:8px; } .copy li b { color:var(--paper-hi); }
+  .copy .eyebrow { font-family:"Loom Mono",monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold-hi); }
+  .phone { width:min(320px,72vw); margin:0 auto; border-radius:26px; padding:9px; border:1px solid rgba(215,162,70,.62); background:linear-gradient(180deg, rgba(62,47,79,.96), rgba(35,27,43,.98)); box-shadow:0 26px 64px rgba(0,0,0,.62), 0 0 46px rgba(215,162,70,.1); }
+  .phone img { display:block; width:100%; height:auto; border-radius:18px; border:1px solid rgba(28,21,36,.9); }
+  .chapter-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:20px; }
+  .chapter { border:1px solid var(--line); background:var(--panel2); padding:16px 16px 14px; position:relative; }
+  .chapter span { font-family:"Loom Mono",monospace; display:block; color:var(--dim); font-size:11px; letter-spacing:.1em; }
+  .chapter b { display:block; color:#fff8e8; font-size:17px; margin:3px 0 5px; }
+  .chapter small { color:var(--muted); font-size:13px; }
+  .chapter.c1 { border-top:2px solid var(--gold); } .chapter.c2 { border-top:2px solid var(--blue-hi); } .chapter.c3 { border-top:2px solid var(--red-hi); }
+  .chapter.c4 { border-top:2px solid var(--gold-hi); } .chapter.c5 { border-top:2px solid #b7d9b0; } .chapter.c6 { border-top:2px solid #d6a6e8; }
+  .stat-row { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:20px; }
+  .stat { text-align:center; padding:16px 10px; border:1px solid var(--line); background:rgba(48,36,60,.8); }
+  .stat b { display:block; font-family:"Loom Mono",monospace; font-size:32px; color:var(--gold-hi); line-height:1; font-weight:400; } .stat span { font-family:"Loom Mono",monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+  .gallery { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .gallery figure { margin:0; border:1px solid var(--line); background:rgba(48,36,60,.84); padding:9px; }
+  .gallery img { width:100%; height:auto; display:block; border:1px solid rgba(215,162,70,.28); } .gallery figcaption { padding:8px 4px 3px; font-family:"Loom Mono",monospace; font-size:11px; color:var(--muted); text-align:center; }
+  .modes { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .modes .panel h3 { margin:0 0 6px; color:var(--paper-hi); font-size:18px; } .modes .panel p { margin:0 0 8px; color:#ebe3ee; font-size:15px; } .modes .panel small { color:var(--muted); font-size:13px; }
+  .modes .panel:nth-child(2)::before { background:var(--blue-hi); } .modes .panel:nth-child(3)::before { background:var(--red); }
+  .closing { text-align:center; padding:64px 22px 76px; } .closing h2 { margin-bottom:10px; } .closing p { color:var(--muted); max-width:720px; margin:0 auto 22px; }
+  footer { border-top:1px solid var(--line); padding:26px 0 40px; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:12px 22px; justify-content:space-between; align-items:center; } footer a { color:var(--paper-hi); font-weight:600; }
+  @media (max-width:900px) { .hero { grid-template-columns:1fr; padding-top:44px; } .hero-art { max-width:460px; margin:0 auto; } .loop, .modes, .chapter-grid { grid-template-columns:1fr; } .split { grid-template-columns:1fr; gap:24px; } .gallery { grid-template-columns:repeat(2,1fr); } .stat-row { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px) { header.site .wrap { flex-wrap:wrap; padding-top:8px; padding-bottom:8px; } nav.top { margin-left:0; gap:10px 14px; font-size:11px; } .gallery { grid-template-columns:1fr 1fr; gap:10px; } }
+</style>
+</head>
+<body>
+<div class="bg-wrap"></div><div class="warp"></div><div class="flecks"></div>
+
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><img src="web/icon.png" alt="The Bit Loom icon"><span>THE BIT LOOM<small>COMPILE ERRORS / VOLUME II / BOOK 19</small></span></a>
+  <nav class="top"><a href="#how">How it plays</a><a href="#chapters">Six chapters</a><a href="#gallery">Screens</a><a href="#daily">Daily weave</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <div class="kicker">Compile Errors / Volume II / Book 19</div>
+    <h1 class="title">THE BIT<span>LOOM</span></h1>
+    <div class="tag-line"><i></i>BALANCE EVERY THREAD. ONE TRUE WEAVE. - 90 PATTERNS IN SIX CHAPTERS</div>
+    <p class="lede">A Kestrel Looms pattern room before the mill bell, raw-silk given threads on plum ink and one weaver setting the morning weave. Every row and column needs the same number of zeros and ones, and no line may show three equal tokens in a row. Tap a blank well to cycle 0 and 1 until every thread is balanced. No guessing, no timer, one answer per pattern.</p>
+    <ul class="chips"><li class="b">90 patterns</li><li class="g">Six chapters</li><li class="r">8 Press Notes</li><li>366 daily weaves</li><li>Offline</li></ul>
+    <div class="actions"><a class="btn primary" href="#gallery">See the patterns</a><a class="btn ghost" href="#how">How it plays</a></div>
+    <p class="soon">Coming soon to the App Store / premium / no ads / no in-app purchases</p>
+  </div>
+  <div class="hero-art">
+    <img src="web/shots/shot-02.jpg" alt="Pattern one fresh: a six-by-six frame with raw-silk given threads and empty wells">
+    <img class="shift" src="web/shots/shot-03.jpg" alt="Pattern two midway with a row of three ones marked by a pale conflict border">
+    <div class="loom-mark" aria-hidden="true"><b class="zero">0</b><b class="one">1</b><b class="one">1</b><b class="zero">0</b></div>
+  </div>
+</div>
+
+<section id="how"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">How it plays</div><h2>Half zeros. Half ones. Never three alike.</h2><p>Each frame is a six-by-six, six-by-eight or eight-by-eight loom grid. Every row and column must finish with exactly half zeros and half ones, and no row or column may ever show three equal tokens in a row, even before the frame is full. A tap on a blank well cycles it from blank to 0 to 1 and back to blank. Tapping a given thread is free and changes nothing. Every stored pattern and daily weave was grown from a planted legal grid and re-checked by an independent solver that confirmed exactly one completion.</p></div>
+  <div class="loop">
+    <div class="panel"><div class="num">01</div><h3>Tap a blank well to cycle</h3><p>A blank well shows a faint crossed thread. One tap sets a hollow woad-blue 0 ring with its printed zero; the second tap turns it into a solid madder-red 1 bobbin with its printed one; the third clears it back to blank. Every cycle step costs one tap. A given thread sits on a raw-silk tile with a gold pin and a dark numeral; tapping it shows GIVEN THREAD. TAP A BLANK CELL. and costs nothing. Empty undo reports NOTHING TO UNDO.</p></div>
+    <div class="panel"><div class="num">02</div><h3>Read the line before it breaks</h3><p>As soon as a move makes a third matching token in a row or column, every cell in that window gets a pale warning edge and the message names the break, for example THREE ONES IN ROW 1. If a line holds more zeros or ones than half its length, its tokens are edged too and the message reads ROW 2 HAS TOO MANY ZEROS. UNDO restores the exact previous thread and tap count; RESTART clears the whole frame with the message FRAME RESET. START AGAIN.</p></div>
+    <div class="panel"><div class="num">03</div><h3>Finish one balanced weave</h3><p>The weave is complete when every cell is filled with no triple and no overflow. Meeting par earns TRUE WEAVE, within six extra taps earns STEADY WEAVE, and finishing inside the budget earns STRAINED WEAVE. Par is the clean tap count: a blank whose answer is 0 costs one tap, a blank whose answer is 1 costs two. Every frame allows ten spare taps, so the budget is par plus ten. HINT names the first wrong tile to clear, otherwise the first blank to set, and costs no tap.</p></div>
+  </div>
+  <div class="rule-strip">
+    <div class="eq">6 x 6 <b>&nbsp; 9 GIVEN THREADS &nbsp; -&gt; &nbsp;</b> PAR 41</div>
+    <small>Pattern 1 / 6 x 6 / twenty-seven blanks / par 41 / budget 51 / HINT: ROW 1 COL 1: SET 1.</small>
+  </div>
+  <div class="stat-row"><div class="stat"><b>90</b><span>Campaign patterns</span></div><div class="stat"><b>6</b><span>Chapters</span></div><div class="stat"><b>8</b><span>Press Notes</span></div><div class="stat"><b>366</b><span>Daily weaves</span></div></div>
+</div></section>
+
+<section id="chapters"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">The six chapters</div><h2>From the first warp to the final bolt.</h2><p>Each chapter holds fifteen patterns. First Warp opens on six-by-six frames with eight to eleven given threads and par 36 to 42. Double Heddle and Twill Turning widen to six-by-eight with nine to fourteen given threads and par 47 to 61. Crossed Weft, Tight Selvage and The Final Bolt grow to eight-by-eight with twelve to eighteen given threads and par 68 to 81. Every pattern was grown from a planted legal grid with one completion. An independent solver then re-checked all 90 campaign patterns and all 366 daily weaves, all unique.</p></div>
+  <div class="chapter-grid">
+    <div class="chapter c1"><span>CHAPTER I / 15 PATTERNS / 6 x 6</span><b>First Warp</b><small>Eight to eleven given threads, par 36 to 42; the first balanced rows on the pattern-room bench.</small></div>
+    <div class="chapter c2"><span>CHAPTER II / 15 PATTERNS / 6 x 8</span><b>Double Heddle</b><small>Nine to fourteen given threads, par 47 to 61; each row and column still splits half and half.</small></div>
+    <div class="chapter c3"><span>CHAPTER III / 15 PATTERNS / 6 x 8</span><b>Twill Turning</b><small>Six by eight with turning diagonals; watch every run of two before the third arrives.</small></div>
+    <div class="chapter c4"><span>CHAPTER IV / 15 PATTERNS / 8 x 8</span><b>Crossed Weft</b><small>Thirteen to eighteen given threads, par 68 to 79; the wider frame opens.</small></div>
+    <div class="chapter c5"><span>CHAPTER V / 15 PATTERNS / 8 x 8</span><b>Tight Selvage</b><small>Eight by eight at the cloth edge; a single wrong tile can pull two lines out of balance.</small></div>
+    <div class="chapter c6"><span>CHAPTER VI / 15 PATTERNS / 8 x 8</span><b>The Final Bolt</b><small>The last fifteen frames, par 70 to 81, before the mill bell rings at dawn.</small></div>
+  </div>
+</div></section>
+
+<section id="gallery"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Screens</div><h2>A pattern frame that fits in one hand.</h2><p>Raw-silk given tiles with dark numerals and gold pins sit beside recessed plum wells. Player zeros are open woad-blue rings with a printed 0, and player ones are solid madder-red bobbins with a printed 1, so the two states read by shape and glyph without colour. At the 360-wide reference layout an eight-column frame uses 44 logical pixels per cell, and every control is at least 44 pixels high. A broken line gets a pale warning edge and a written message, for example THREE ONES IN ROW 1.</p></div>
+  <div class="gallery">
+    <figure><img src="web/shots/shot-01.jpg" alt="The Bit Loom title screen with gold lettering for Compile Errors Volume II Book 19"><figcaption>The Bit Loom / title</figcaption></figure>
+    <figure><img src="web/shots/shot-02.jpg" alt="Pattern one fresh: a six-by-six frame with nine raw-silk given threads"><figcaption>Pattern 1 / First Warp</figcaption></figure>
+    <figure><img src="web/shots/shot-03.jpg" alt="Pattern two midway with a row of three ones marked by a pale conflict border"><figcaption>Pattern 2 / triple cue</figcaption></figure>
+    <figure><img src="web/shots/shot-04.jpg" alt="Weave Complete overlay showing TRUE WEAVE at par 42"><figcaption>Weave complete / TRUE WEAVE</figcaption></figure>
+    <figure><img src="web/shots/shot-05.jpg" alt="Chapter two pattern sixteen on a six-by-eight frame"><figcaption>Chapter II / Double Heddle</figcaption></figure>
+    <figure><img src="web/shots/shot-06.jpg" alt="Chapter four pattern forty-six on an eight-by-eight frame"><figcaption>Chapter IV / Crossed Weft</figcaption></figure>
+    <figure><img src="web/shots/shot-07.jpg" alt="Pattern ninety on an eight-by-eight frame midway through the solve"><figcaption>Pattern 90 / The Final Bolt</figcaption></figure>
+    <figure><img src="web/shots/shot-08.jpg" alt="Pattern Index with six chapter tabs and fifteen pattern tiles carrying rating badges"><figcaption>Pattern Index / six chapters</figcaption></figure>
+    <figure><img src="web/shots/shot-09.jpg" alt="Press Notes screen with four open note cards"><figcaption>Press Notes / eight notes</figcaption></figure>
+    <figure><img src="web/shots/shot-10.jpg" alt="Press note detail on raw-silk paper reading Tight Selvage"><figcaption>Press Note / Tight Selvage</figcaption></figure>
+    <figure><img src="web/shots/shot-11.jpg" alt="How to Play the Bit Loom manual with five rules on a raw-silk card"><figcaption>How to Play / five rules</figcaption></figure>
+    <figure><img src="web/shots/shot-12.jpg" alt="Daily Weave screen for one January on a six-by-six frame"><figcaption>Daily weave / one each day</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="daily"><div class="wrap split">
+  <div class="copy">
+    <div class="eyebrow">Daily weave</div>
+    <h3>One fresh frame every day.</h3>
+    <p>Each calendar date picks its own pattern and unique completion from a fixed seed, so every player receives the same daily weave on the same day. All 366 dates from 1 January 2027 through 1 January 2028 are covered, cycling six-by-six, six-by-eight and eight-by-eight tiers with 122 frames each. There is no streak to lose and no timer to beat. The opening daily, 1 January 2027, is six by six with nine given threads, par 42 and budget 52; HINT at the opening reads ROW 1 COL 1: SET 0. The closing daily, 1 January 2028, is eight by eight with fifteen given threads, par 73 and budget 83; HINT at the opening reads ROW 1 COL 1: SET 1.</p>
+    <ul><li><b>Press Notes:</b> eight original notes from the Kestrel Looms morning shift, each with a kicker, a title and a short essay. Weaving patterns 1, 12, 26, 40, 54, 68, 80 and 90 files Warp Day, Double Heddle, Twill Turning, Crossed Weft, Tight Selvage, The Reed Room, One True Pattern and The Bit Loom.</li><li><b>TRUE WEAVE, STEADY WEAVE or STRAINED WEAVE:</b> a clean solve at par earns TRUE WEAVE, within six extra taps earns STEADY WEAVE, and anywhere inside the budget earns STRAINED WEAVE. Passing the budget is SNAGGED WEAVE. Every pattern can be replayed to improve its mark.</li><li><b>Quiet by design:</b> one local save file, no account, no analytics, no network. Soft thread ticks, lower wooden clacks, muted snags and warm chimes are synthesized at runtime.</li></ul>
+  </div>
+  <div class="phone"><img src="web/shots/shot-12.jpg" alt="Daily weave screen for one January on a six-by-six frame"></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Built for careful reading</div><h2>Small enough for a coffee break. Deep enough for a long morning shift.</h2></div>
+  <div class="modes">
+    <div class="panel"><h3>One answer per pattern</h3><p>Every campaign pattern was grown from a planted legal grid and kept only when an exact propagation solver found exactly one legal completion. A completely independent solver then re-checked all 90 campaign patterns and all 366 daily weaves with a separate algorithm, and every one of the 456 patterns had exactly one solution matching the stored grid. A 456-pattern audit and a 40-board brute-force cross-check back that claim.</p><small>All 90 campaign patterns and 366 daily weaves are verified unique by an independent solver.</small></div>
+    <div class="panel"><h3>No dead ends</h3><p>Every frame gives ten spare taps beyond par, so the budget is par plus ten. UNDO restores the exact previous thread and earlier tap count and costs nothing. RESTART returns the opening frame at zero taps. HINT first names the first wrong tile to clear, otherwise names the first blank to set with its symbol, without touching the board or charging a tap.</p><small>Unlimited undo, restart and hints. No frame is ever locked out.</small></div>
+    <div class="panel"><h3>Play offline, forever</h3><p>No ads, no in-app purchases, no subscriptions and no account. All 90 patterns, 366 daily weaves and eight Press Notes live on the device. Sound can be switched off in SETTINGS, and progress can be erased with a second confirming tap within three seconds.</p><small>All chapters, patterns, notes and rules are original puzzle fiction.</small></div>
+  </div>
+</div></section>
+
+<div class="closing"><h2>The room is quiet. Set the first thread.</h2><p>No real weaving mill, pattern room, institution or historical textile appears in The Bit Loom. Just ninety fictional patterns, eight notes and one dawn shift waiting for a careful hand.</p><a class="btn ghost" href="privacy.html">Read the privacy note</a></div>
+</main>
+
+<footer><div class="wrap"><span>&copy; 2026 The Bit Loom / Compile Errors: Volume II</span><span><a href="privacy.html">Privacy</a> / <a href="support.html">Support</a> / <a href="mailto:lm203688@gmail.com">lm203688@gmail.com</a></span></div></footer>
+</body>
+</html>

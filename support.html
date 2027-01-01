@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>Support - The Bit Loom</title>
+<link rel="icon" href="web/icon.png">
+<style>
+  @font-face { font-family:"Loom Lato"; src:url("web/fonts/Lato-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  @font-face { font-family:"Loom Lato"; src:url("web/fonts/Lato-Bold.ttf") format("truetype"); font-weight:700 900; font-display:swap; }
+  @font-face { font-family:"Loom Mono"; src:url("web/fonts/ShareTechMono-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  :root { --bg:#231b2b; --panel:rgba(48,36,60,.94); --line:#6d587c; --paper:#f1e6d0; --paper-hi:#fbf2dc; --gold:#d7a246; --gold-hi:#f3d38c; --blue-hi:#8ec3f0; --red-hi:#f08a78; --text:#f1e6d0; --muted:#cdbfd0; --dim:#b3a4bd; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:radial-gradient(700px 420px at 82% 0%, rgba(215,162,70,.14), transparent 65%), radial-gradient(600px 440px at 4% 30%, rgba(79,120,168,.20), transparent 65%), linear-gradient(180deg,#191122,#2f2140 55%,#1a1223); color:var(--text); font-family:"Loom Lato",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.7; }
+  a { color:var(--gold-hi); text-decoration:none; } a:hover { text-decoration:underline; }
+  .wrap { max-width:880px; margin:0 auto; padding:0 22px; }
+  header { border-bottom:1px solid var(--line); background:rgba(27,18,35,.92); }
+  header .wrap { display:flex; align-items:center; gap:14px; min-height:62px; flex-wrap:wrap; }
+  .brand { display:flex; align-items:center; gap:10px; font-family:"Loom Mono",monospace; font-weight:400; letter-spacing:.06em; color:var(--text); }
+  .brand img { width:36px; height:36px; border-radius:9px; border:1px solid var(--line); }
+  .brand small { display:block; font-size:9px; letter-spacing:.2em; color:var(--gold-hi); }
+  header nav { margin-left:auto; display:flex; gap:18px; font-family:"Loom Mono",monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase; }
+  header nav a { color:var(--muted); } header nav a:hover { color:var(--gold-hi); }
+  main { padding:52px 0 64px; }
+  .eyebrow { font-family:"Loom Mono",monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold-hi); }
+  h1 { margin:8px 0 6px; font-size:clamp(38px,6vw,58px); line-height:1.02; font-weight:900; color:#fff8e8; }
+  .lede { font-size:18px; color:#ebe3ee; margin:0 0 24px; }
+  .contact { border:1px solid rgba(215,162,70,.64); background:linear-gradient(135deg, rgba(215,162,70,.12), rgba(48,36,60,.9)); padding:20px 24px; margin:0 0 24px; }
+  .contact b { display:block; font-family:"Loom Mono",monospace; font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold-hi); margin-bottom:4px; }
+  .contact a { font-size:22px; font-weight:800; }
+  .contact p { margin:8px 0 0; color:var(--muted); font-size:15px; }
+  .faq { border:1px solid var(--line); background:var(--panel); padding:20px 24px; margin:0 0 14px; position:relative; }
+  .faq::before { content:attr(data-q); position:absolute; right:18px; top:18px; font-family:"Loom Mono",monospace; font-size:11px; color:var(--dim); letter-spacing:.1em; }
+  .faq h2 { margin:0 0 8px; font-size:20px; color:#fff8e8; padding-right:56px; }
+  .faq p { margin:0 0 10px; color:#ebe3ee; } .faq p:last-child { margin-bottom:0; }
+  .faq ul { margin:6px 0 10px; padding-left:20px; color:#ebe3ee; } .faq li { margin-bottom:6px; } .faq li b { color:var(--paper-hi); }
+  footer { border-top:1px solid var(--line); padding:24px 0 38px; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:10px 20px; justify-content:space-between; }
+  footer a { color:var(--paper-hi); font-weight:600; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="index.html"><img src="web/icon.png" alt="The Bit Loom icon"><span>THE BIT LOOM<small>COMPILE ERRORS / VOLUME II</small></span></a>
+  <nav><a href="index.html">Home</a><a href="privacy.html">Privacy</a></nav>
+</div></header>
+<main><div class="wrap">
+  <div class="eyebrow">Support</div>
+  <h1>Balance every thread. One true weave.</h1>
+  <p class="lede">The Bit Loom is a solo offline binary parity logic puzzle. If a frame looks impossible or a tap does not produce the state you expected, start here. Every rule is also one tap away in HOW TO PLAY inside the game.</p>
+
+  <div class="contact">
+    <b>Email support</b>
+    <a href="mailto:lm203688@gmail.com">lm203688@gmail.com</a>
+    <p>Please include your iPhone or iPad model, iOS version, the pattern number or daily date, and a short description of what happened. We usually reply within two business days.</p>
+  </div>
+
+  <div class="faq" data-q="01"><h2>How do I complete a weave?</h2>
+    <p>Each frame is a six-by-six, six-by-eight or eight-by-eight grid. Every row and column must finish with exactly half zeros and half ones. No row or column may ever contain three equal tokens in a row. Fill every blank so all three conditions hold. Every stored pattern and daily weave has exactly one legal completion.</p>
+  </div>
+  <div class="faq" data-q="02"><h2>How do I set a zero or a one?</h2>
+    <p>Tap any blank well to cycle its state: blank to 0, 0 to 1, 1 back to blank. Each cycle step costs one tap. A given thread sits on a raw-silk tile with a dark numeral and gold pin and never changes; tapping it shows GIVEN THREAD. TAP A BLANK CELL. and costs no tap. An empty undo shows NOTHING TO UNDO.</p>
+  </div>
+  <div class="faq" data-q="03"><h2>How do UNDO and RESTART work?</h2>
+    <p>UNDO restores the most recent changed cell to its exact previous value and puts back the earlier tap count. UNDO has no limit and costs no tap. RESTART clears every player token and the history and returns the tap count to zero, also at no cost. If you ran out of taps, UNDO unlocks the frame and returns you to play. RESTART also clears any budget lock. RESTART reports FRAME RESET. START AGAIN.</p>
+  </div>
+  <div class="faq" data-q="04"><h2>What are taps, par and the budget?</h2>
+    <p>Every cycle step on a blank well costs one tap; tapping a given is free. Par is the exact clean tap count: a blank whose answer is 0 takes one tap, and a blank whose answer is 1 takes two taps. Every frame gives ten spare taps beyond par, so the budget is par plus ten. For example Pattern 1 is six by six with nine given threads, par 41 and budget 51; Pattern 90 is eight by eight with thirteen given threads, par 76 and budget 86. The top of the board shows TAPS, PAR and BUDGET. If the count reaches the budget before the weave is complete, the frame locks and reads TAPS SPENT. UNDO A TAP OR RESTART. Tap UNDO to restore the previous state or RESTART to clear the frame. A move that completes the weave on the last available tap still passes it.</p>
+  </div>
+  <div class="faq" data-q="05"><h2>What are TRUE WEAVE, STEADY WEAVE, STRAINED WEAVE and SNAGGED WEAVE?</h2>
+    <p>Completing the weave in at most par taps earns TRUE WEAVE. Finishing within six extra taps over par earns STEADY WEAVE. Finishing anywhere else inside the budget earns STRAINED WEAVE. Passing the budget is SNAGGED WEAVE. You can replay any completed pattern from its solved view and a better rating replaces the old one.</p>
+  </div>
+  <div class="faq" data-q="06"><h2>What does HINT do?</h2>
+    <p>HINT first scans row by row for the first filled cell that differs from the stored solution and says ROW r COL c: CLEAR THE TILE. If every filled cell is correct, it names the first blank cell in row-major order and its answer, for example ROW 1 COL 1: SET 1. HINT never changes the board, never changes the tap count and costs no tap. When the weave is complete it replies WEAVE COMPLETE.</p>
+  </div>
+  <div class="faq" data-q="07"><h2>How many patterns, chapters and Press Notes are there?</h2>
+    <p>There are 90 campaign patterns across six chapters of fifteen: <b>First Warp</b> (6 x 6), <b>Double Heddle</b> (6 x 8), <b>Twill Turning</b> (6 x 8), <b>Crossed Weft</b> (8 x 8), <b>Tight Selvage</b> (8 x 8) and <b>The Final Bolt</b> (8 x 8). Press Notes are eight original notes from the Kestrel Looms morning shift: <b>Warp Day</b>, <b>Double Heddle</b>, <b>Twill Turning</b>, <b>Crossed Weft</b>, <b>Tight Selvage</b>, <b>The Reed Room</b>, <b>One True Pattern</b> and <b>The Bit Loom</b>.</p>
+  </div>
+  <div class="faq" data-q="08"><h2>How do Press Notes unlock?</h2>
+    <p>Completing patterns 1, 12, 26, 40, 54, 68, 80 and 90 files the eight notes in order: Warp Day, Double Heddle, Twill Turning, Crossed Weft, Tight Selvage, The Reed Room, One True Pattern and The Bit Loom. A note card records its kicker, title and short essay. Locked cards are dimmed; tapping one displays SEALED. WEAVE PATTERN rr TO OPEN. and does not open it.</p>
+  </div>
+  <div class="faq" data-q="09"><h2>What is the Daily Weave?</h2>
+    <p>One seeded frame for each calendar date, the same for every player. All 366 dates from 1 January 2027 through 1 January 2028 are covered, cycling six-by-six, six-by-eight and eight-by-eight tiers with 122 frames each. It uses the same rules as the campaign. Completing it stores the best rating you have earned that date; there is no streak, no timer and no penalty for missing a day. The opening daily, 1 January 2027, is six by six with nine given threads, par 42 and budget 52; HINT at the opening reads ROW 1 COL 1: SET 0. The closing daily, 1 January 2028, is eight by eight with fifteen given threads, par 73 and budget 83; HINT at the opening reads ROW 1 COL 1: SET 1. Open Daily Weave from the title screen at any time to see your stored result or replay it.</p>
+  </div>
+  <div class="faq" data-q="10"><h2>Are these real weaving mills, pattern rooms or historical textiles?</h2>
+    <p>No. Every chapter, pattern, note and rule in The Bit Loom is original puzzle fiction written for the game. The Kestrel Looms setting is fictional. The frames are made-up logic puzzles, not records of any real weaving mill, institution, person, event or document.</p>
+  </div>
+  <div class="faq" data-q="11"><h2>Does the game need an internet connection or an account?</h2>
+    <p>No. The Bit Loom is fully offline. It has no ads, no in-app purchases, no subscriptions and no account. Progress is stored in one local file on your device, and SETTINGS lets you erase it after a second confirming tap within three seconds. You can also switch the synthesized sound effects on or off in SETTINGS. Deleting and reinstalling the app also resets progress to a clean profile.</p>
+  </div>
+  <div class="faq" data-q="12"><h2>Accessibility, readability and the first-run coach</h2>
+    <p>On first launch a short coach card shows a tiny four-by-four true weave and the rule line Tap a blank cell to cycle 0 and 1. Each row and column needs equal zeros and ones, with no three equal in a row. One tap on OPEN THE FIRST WARP opens Pattern 1. Every state is readable without colour alone: givens sit on raw-silk tiles with dark numerals and a gold pin; player 0 is an open blue ring with a printed 0; player 1 is a solid red bobbin with a printed 1; a broken line gets a pale warning edge and a written message. Every cell and button is at least 44 logical pixels at the 360-wide reference layout, text meets contrast targets, sound is optional, and the layout reflows for standard and tall phones and for tablets.</p>
+  </div>
+  <div class="faq" data-q="13"><h2>I think a frame cannot be solved, or my progress did not save. What should I do?</h2>
+    <p>Every campaign pattern was generated from a planted legal grid and accepted only when the generator solver found exactly one valid completion. A second, completely independent solver then re-checked all 90 campaign patterns and all 366 daily weaves and confirmed every one has exactly one answer, 456 of 456 unique. Before each build the rule engine is re-checked by 280,500 automated rule assertions, the interface passes 35,918 automated UI checks (including button and cell bounds at 360x640, 360x780 and 480x640), and the full 90-pattern campaign is completed end-to-end at par using real pointer taps in the automated UI test. If a frame looks impossible, tap RESTART to clear it, then use HINT to name a wrong tile to clear or the first blank to set. If it still fails, email the pattern number or daily date, a screenshot and your device details.</p>
+  </div>
+</div></main>
+<footer><div class="wrap"><span>&copy; 2026 The Bit Loom / Compile Errors: Volume II</span><span><a href="index.html">Home</a> / <a href="privacy.html">Privacy</a> / <a href="mailto:lm203688@gmail.com">lm203688@gmail.com</a></span></div></footer>
+</body>
+</html>

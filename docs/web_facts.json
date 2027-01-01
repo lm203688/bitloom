@@ -1,0 +1,210 @@
+{
+  "book": 19,
+  "campaign_count": 90,
+  "chapter_count": 6,
+  "chapters": [
+    {
+      "index": 0,
+      "title": "First Warp"
+    },
+    {
+      "index": 1,
+      "title": "Double Heddle"
+    },
+    {
+      "index": 2,
+      "title": "Twill Turning"
+    },
+    {
+      "index": 3,
+      "title": "Crossed Weft"
+    },
+    {
+      "index": 4,
+      "title": "Tight Selvage"
+    },
+    {
+      "index": 5,
+      "title": "The Final Bolt"
+    }
+  ],
+  "daily20270101": {
+    "blank_count": 27,
+    "budget": 52,
+    "clue_count": 9,
+    "cols": 6,
+    "date": "2027-01-01",
+    "hint_message": "ROW 1 COL 1: SET 0.",
+    "ones": 18,
+    "par": 42,
+    "rows": 6
+  },
+  "daily20280101": {
+    "blank_count": 49,
+    "budget": 83,
+    "clue_count": 15,
+    "cols": 8,
+    "date": "2028-01-01",
+    "hint_message": "ROW 1 COL 1: SET 1.",
+    "ones": 32,
+    "par": 73,
+    "rows": 8
+  },
+  "daily_count": 366,
+  "daily_end": "2028-01-01",
+  "daily_start": "2027-01-01",
+  "note_count": 8,
+  "notes": [
+    {
+      "id": "n01",
+      "kicker": "PRESS NOTE I",
+      "title": "Warp Day",
+      "unlock_pattern": 1
+    },
+    {
+      "id": "n02",
+      "kicker": "PRESS NOTE II",
+      "title": "Double Heddle",
+      "unlock_pattern": 12
+    },
+    {
+      "id": "n03",
+      "kicker": "PRESS NOTE III",
+      "title": "Twill Turning",
+      "unlock_pattern": 26
+    },
+    {
+      "id": "n04",
+      "kicker": "PRESS NOTE IV",
+      "title": "Crossed Weft",
+      "unlock_pattern": 40
+    },
+    {
+      "id": "n05",
+      "kicker": "PRESS NOTE V",
+      "title": "Tight Selvage",
+      "unlock_pattern": 54
+    },
+    {
+      "id": "n06",
+      "kicker": "PRESS NOTE VI",
+      "title": "The Reed Room",
+      "unlock_pattern": 68
+    },
+    {
+      "id": "n07",
+      "kicker": "PRESS NOTE VII",
+      "title": "One True Pattern",
+      "unlock_pattern": 80
+    },
+    {
+      "id": "n08",
+      "kicker": "PRESS NOTE VIII",
+      "title": "The Bit Loom",
+      "unlock_pattern": 90
+    }
+  ],
+  "par_range_campaign": [
+    36,
+    81
+  ],
+  "par_range_daily": [
+    35,
+    80
+  ],
+  "pattern1": {
+    "blank_count": 27,
+    "budget": 51,
+    "clue_count": 9,
+    "cols": 6,
+    "hint_message": "ROW 1 COL 1: SET 1.",
+    "ones": 18,
+    "par": 41,
+    "rows": 6
+  },
+  "pattern16": {
+    "blank_count": 36,
+    "budget": 61,
+    "clue_count": 12,
+    "cols": 8,
+    "hint_message": "ROW 1 COL 1: SET 1.",
+    "ones": 24,
+    "par": 51,
+    "rows": 6
+  },
+  "pattern2": {
+    "blank_count": 28,
+    "budget": 52,
+    "clue_count": 8,
+    "cols": 6,
+    "hint_message": "ROW 1 COL 1: SET 0.",
+    "ones": 18,
+    "par": 42,
+    "rows": 6
+  },
+  "pattern46": {
+    "blank_count": 48,
+    "budget": 81,
+    "clue_count": 16,
+    "cols": 8,
+    "hint_message": "ROW 1 COL 1: SET 0.",
+    "ones": 32,
+    "par": 71,
+    "rows": 8
+  },
+  "pattern61": {
+    "blank_count": 50,
+    "budget": 83,
+    "clue_count": 14,
+    "cols": 8,
+    "hint_message": "ROW 1 COL 1: SET 1.",
+    "ones": 32,
+    "par": 73,
+    "rows": 8
+  },
+  "pattern8": {
+    "blank_count": 27,
+    "budget": 50,
+    "clue_count": 9,
+    "cols": 6,
+    "hint_message": "ROW 1 COL 2: SET 1.",
+    "ones": 18,
+    "par": 40,
+    "rows": 6
+  },
+  "pattern90": {
+    "blank_count": 51,
+    "budget": 86,
+    "clue_count": 13,
+    "cols": 8,
+    "hint_message": "ROW 1 COL 1: SET 0.",
+    "ones": 32,
+    "par": 76,
+    "rows": 8
+  },
+  "series": "Compile Errors: Volume II",
+  "tiers": [
+    {
+      "campaign": 15,
+      "cols": 6,
+      "daily": 122,
+      "daily_tier": 1,
+      "rows": 6
+    },
+    {
+      "campaign": 30,
+      "cols": 8,
+      "daily": 122,
+      "daily_tier": 2,
+      "rows": 6
+    },
+    {
+      "campaign": 45,
+      "cols": 8,
+      "daily": 122,
+      "daily_tier": 3,
+      "rows": 8
+    }
+  ],
+  "title": "Compile Errors: The Bit Loom"
+}

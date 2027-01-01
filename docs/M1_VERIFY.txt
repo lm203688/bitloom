@@ -1,0 +1,59 @@
+Bit Loom (Book 19) M1 verification record
+Date: 2027-01-01 (Asia/Shanghai)
+Engine: Godot 4.8 stable
+
+1) Rule regression: tests/test_rules.gd
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+RULE CHECKS: 280500 assertions, 0 failures
+RULE TEST PASS
+
+2) Headless UI smoke: tests/smoke_ui.gd
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+viewport size: (640.0, 640.0)
+after resize: (360.0, 640.0)
+UI CHECKS: 35918 assertions, 0 failures
+UI TEST PASS
+Note: the headless window opens at 640x640; the responsive pass inside the smoke explicitly sets root sizes 360x640, 360x780 and 480x640 and checks every screen, overlay, cell target and button at each size. At 360x640 all 90 campaign patterns assert board_cell >= 44.0 (8-column boards are exactly 44.0 logical pixels per cell).
+
+3) Standard capture run: scripts/capture_shots.gd at 360x640
+SHOT std 01_title.png 360x640 err=0
+SHOT std 02_coach.png 360x640 err=0
+SHOT std 03_pattern_01_fresh.png 360x640 err=0
+SHOT CONFLICT std placed_solution=9 target=ROW 1 sym=1 taps=14 msg=THREE ONES IN ROW 1. conflicts=4
+SHOT std 04_pattern_02_mid.png 360x640 err=0
+SHOT SOLVED std pattern=2 taps=42 rating=TRUE WEAVE solved=true
+SHOT std 05_pattern_02_solved.png 360x640 err=0
+SHOT PARTIAL std 06_pattern_16_6x8.png placed=12 taps=18 msg=ROW 2 COL 5 SET TO 1.
+SHOT std 06_pattern_16_6x8.png 360x640 err=0
+SHOT PARTIAL std 07_pattern_46_8x8.png placed=18 taps=25 msg=ROW 3 COL 6 SET TO 1.
+SHOT std 07_pattern_46_8x8.png 360x640 err=0
+SHOT PARTIAL std 08_pattern_90_final.png placed=24 taps=37 msg=ROW 4 COL 4 SET TO 0.
+SHOT std 08_pattern_90_final.png 360x640 err=0
+SHOT std 09_pattern_index.png 360x640 err=0
+SHOT std 10_notes_p1.png 360x640 err=0
+SHOT std 11_note_detail.png 360x640 err=0
+SHOT std 12_manual.png 360x640 err=0
+SHOT DAILY std date=2027-01-01 placed=8 taps=12
+SHOT std 13_daily.png 360x640 err=0
+SHOT std 14_settings.png 360x640 err=0
+CAPTURE DONE std
+All 14 files are 360x640 PNG, hash-unique, and were inspected by eye.
+
+4) Shared quality gate: godot_quality_gate.py
+GODOT QUALITY GATE app
+Q2_tap_targets         PASS  23 buttons, 0 below 44, range 46.0-50.0
+Q3_contrast_screen     PASS  fail=none
+Q1_first_frame         WARN
+Q4_asset_uniqueness    PASS  store/*.png 0/0 shots/*.png 14/14 shots_tall/*.png 0/0 shots_wide/*.png 0/0 web/shots/*.jpg 0/0
+Q5_guidance            PASS  auto_coach=True manual=True
+Q6_rescue_tool         PASS  undo=True hint=True
+Q8_hooks               PASS
+Q9_store_frames        WARN  iphone=0 ipad=0 (manual: first frame must be gameplay)
+Q10_cleanliness        PASS
+SUMMARY fails=0 warns=2
+Q1 and Q9 remain WARN only because M2 store frames and the tall/wide capture tiers are not produced yet; no check is FAIL.
+
+M1 scope notes:
+- UI smoke drives real pointer taps across all 90 campaign patterns at exact par, plus daily today, 2028-01-01 end date and out-of-range fallback, row/column triple warnings, row overflow warning, free hint precedence, given refusal, exact-budget lock and undo rescue, sealed and opened notes, settings sound toggle and armed erase.
+- Local save user://bit_loom_save.json is written on progress changes; smoke reads it back after the 90-pattern run and after armed erase.
+- Standard 14-screen capture set produced in shots/ at 360x640. Tall and wide tiers and M2 release assets are not started.

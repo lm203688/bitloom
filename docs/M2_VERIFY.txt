@@ -1,0 +1,78 @@
+M2 LOCAL VERIFICATION RECORD - Compile Errors: The Bit Loom (Book 19)
+Date: 2027-01-01
+Scope: local release assets only. No GitHub push, Pages deployment, review recording, App Store Connect write, archive, upload or submission.
+
+1. GODOT REGRESSION AFTER ICON CONFIG
+Command: Godot_v4.8-stable_win64_console.exe --headless --path C:\Users\xing\ho-review\bitloom\app --quit-after 3
+Result: exit 0
+Command: Godot_v4.8-stable_win64_console.exe --headless --path C:\Users\xing\ho-review\bitloom\app --quit-after 300000 -s res://tests/test_rules.gd
+Result: exit 0
+RULE CHECKS: 280500 assertions, 0 failures
+RULE TEST PASS
+Command: Godot_v4.8-stable_win64_console.exe --headless --path C:\Users\xing\ho-review\bitloom\app --quit-after 300000 -s res://tests/smoke_ui.gd
+Result: exit 0
+UI CHECKS: 35918 assertions, 0 failures
+UI TEST PASS
+
+2. THREE CAPTURE TIERS
+Command pattern: BL_SHOT_DIR=<dir> BL_SHOT_TAG=<tag> Godot_v4.8-stable_win64_console.exe --path C:\Users\xing\ho-review\bitloom\app --resolution <WxH> --audio-driver Dummy --script res://scripts/capture_shots.gd
+std  360x640 -> exit 0, SHOT CONFLICT std placed_solution=9 target=ROW 1 sym=1 taps=14 msg=THREE ONES IN ROW 1. conflicts=4; SHOT SOLVED std pattern=2 taps=42 rating=TRUE WEAVE solved=true; SHOT DAILY std date=2027-01-01 placed=8 taps=12; CAPTURE DONE std
+tall 360x780 -> exit 0, same semantic log lines with tag tall; CAPTURE DONE tall
+wide 480x640 -> exit 0, same semantic log lines with tag wide; CAPTURE DONE wide
+Files: shots/ 14 PNG (360x640), shots_tall/ 14 PNG (360x780), shots_wide/ 14 PNG (480x640); each tier 14/14 hash-unique. 42 captures total.
+
+3. ICON
+Tool: tools/make_icon.py
+Output: assets/icon.png 203914 bytes, 1024x1024 RGB, SHA-256 prefix 70f9fc42c0929e9c. web/icon.png is a byte-identical copy. Four-by-four true weave in plum-aubergine, raw-silk givens, woad-blue 0 rings, madder-red 1 bobbins, gold loom frame and reed band. Inspected by eye.
+
+4. CONTACT SHEETS (all inspected by eye)
+docs/contact_sheet.png     348133 bytes (1570x3024), 14 standard captures
+docs/contact_tall.png      353728 bytes (1570x3584), 14 tall captures
+docs/contact_wide.png      418478 bytes (2050x3024), 14 wide captures
+docs/contact_store_iphone.png 614548 bytes (1430x1672), 8 iPhone frames
+docs/contact_store_ipad.png   523006 bytes (1468x1464), 6 iPad frames
+
+5. STORE FRAMES
+Tool: tools/make_store_shots.py
+iPhone: store/iphone-01.png .. iphone-08.png, 8 files, all 1320x2868, 8/8 unique. Frame 1 is live Pattern 2 midway with TAPS/PAR/BUDGET HUD and row triple cue.
+iPad: store/ipad-01.png .. ipad-06.png, 6 files, all 2064x2752, 6/6 unique. Frame 1 is live Pattern 16 midway on a 6x8 frame.
+Total: 14/14 hash-unique. Captions checked against source facts: Pattern 1 nine given threads, par 41; Pattern 46 par 71; Pattern 90 par 76.
+
+6. WEB PAGES AND GALLERY
+Pages: index.html, privacy.html, support.html. Static English ASCII, no script, no external URL, local fonts and icon.
+Gallery: web/shots/shot-01.jpg .. shot-12.jpg, 12 JPEG at 360x640, 12/12 unique.
+Local headless Edge preview of each page returned HTTP 200 and correct local assets; all three rendered cleanly at desktop width. Temporary preview files removed after inspection.
+Facts: docs/web_facts.json from data/levels.json
+  Pattern 1: 6x6, clues 9, blanks 27, par 41, budget 51, hint ROW 1 COL 1: SET 1.
+  Pattern 16: 6x8, clues 12, blanks 36, par 51, budget 61, hint ROW 1 COL 1: SET 1.
+  Pattern 46: 8x8, clues 16, blanks 48, par 71, budget 81, hint ROW 1 COL 1: SET 0.
+  Pattern 90: 8x8, clues 13, blanks 51, par 76, budget 86, hint ROW 1 COL 1: SET 0.
+  Daily 2027-01-01: 6x6, clues 9, blanks 27, par 42, budget 52, hint ROW 1 COL 1: SET 0.
+  Daily 2028-01-01: 8x8, clues 15, blanks 49, par 73, budget 83, hint ROW 1 COL 1: SET 1.
+
+7. METADATA DRAFT
+docs/APP_STORE_METADATA_DRAFT.md, ASCII true.
+Promotional text 128 chars; keywords 86 chars; description 1966 chars; review notes 3958 ASCII chars (within 3500-3999), includes all seven Guideline 2.1 answers and section 9. Review recording. No ASC upload claimed.
+
+8. EXPORT PRESET AND CI
+project.godot: application/config/icon="res://assets/icon.png" and import_etc2_astc=true.
+export_presets.cfg: iOS, bundle com.lixing.compileerrorsbitloom, team 98KA35Y747, minimum iOS 16.0, targeted_device_family=0, project-only export true, launch color Color(0.137, 0.106, 0.169, 1).
+.github/workflows/ci.yml: bitloom-ci; import, config and icon guards, headless boot, rule test, UI smoke, three capture tiers, store frames, web shots, contact sheets, web facts, check_pages, artifact bitloom-shots.
+
+9. FINAL CHECKS
+python tools/check_pages.py
+PAGES PASS: 3 pages, 12 gallery shots, ASCII guard, icon, 14 store frames, 42 captures (std/tall/wide), export preset, docs
+python godot_quality_gate.py . --json docs/quality_gate.json
+Q2_tap_targets         PASS  23 buttons, 0 below 44, range 46.0-50.0
+Q3_contrast_screen     PASS  fail=none
+Q1_first_frame         PASS  shots: luma 57.4 black 0.000 shots_wide: luma 51.7 black 0.000
+Q4_asset_uniqueness    PASS  store/*.png 14/14 shots/*.png 14/14 shots_tall/*.png 14/14 shots_wide/*.png 14/14 web/shots/*.jpg 12/12
+Q5_guidance            PASS  auto_coach=True manual=True
+Q6_rescue_tool         PASS  undo=True hint=True
+Q8_hooks               PASS
+Q9_store_frames        PASS  iphone=8 ipad=6
+Q10_cleanliness        PASS
+SUMMARY fails=0 warns=0
+
+10. NOT DONE AT M2
+No public GitHub repository, remote CI run, GitHub Pages deployment, review recording, App Store Connect app record, privacy questionnaire, archive, build upload, version binding, submission or launch. M3 remains.

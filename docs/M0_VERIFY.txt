@@ -1,0 +1,8 @@
+GEN OK: campaign=90 daily=366 bytes=190418 elapsed=33.42s
+data SHA256 before=203B1E96589C7903F86419F63D88E608D38A1329F5F6AF1CB1E67A1F20BFAD82
+data SHA256 after =203B1E96589C7903F86419F63D88E608D38A1329F5F6AF1CB1E67A1F20BFAD82
+deterministic=True
+SELFTEST OK: independent row-pattern solver matches naive brute force on 40 tiny boards
+VERIFY OK: campaign 90/90, daily 366/366, total 456, all unique (2.07s)
+RULE CHECKS: 280500 assertions, 0 failures
+RULE TEST PASS
