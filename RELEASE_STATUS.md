@@ -3,13 +3,13 @@
 ## Current state
 
 - Book 19 of Compile Errors: Volume II.
-- Version: 1.0 (M2 local release assets complete; no archive, upload, App Store Connect record or submission yet).
-- Bundle ID: com.lixing.compileerrorsbitloom (planned; not yet registered in App Store Connect).
+- Version: 1.0, submitted for App Store review.
+- Bundle ID: com.lixing.compileerrorsbitloom (ASC bundle resource 5S2SD8637N).
 - SKU: bitloom-ios-001.
-- App Apple ID: not assigned; no App Store Connect app record exists yet.
-- State: M0, M1 and M2 complete locally. M3 repository, Pages deployment, review recording, ASC record, archive, upload and submission are not started. No approval or launch is claimed.
-- Platform target: iPhone and iPad, iOS 16.0+, Godot 4.8; planned archive with Xcode 27 / iOS 27 SDK.
-- Price: USD 2.99 premium; planned supply 174 of 175 territories with only China mainland off.
+- App Apple ID: 6855079572.
+- State: M0, M1, M2 and M3 complete. Submission `6b29ef1b-6546-4718-bea8-262a6246d60d` and version `ebaa9019-e7c9-49ae-9ee7-feacc6d31a37` are WAITING_FOR_REVIEW since 2027-01-01T11:24:59.324Z. No approval or launch is claimed.
+- Platform target: iPhone and iPad, iOS 16.0+, Godot 4.8; archived and uploaded with Xcode 27.3 (27C47), iOS SDK 27.3.
+- Price: USD 2.99 premium; supply 175 territory rows, 174 available, only China mainland off.
 
 ## M0 local verification completed
 
@@ -38,14 +38,19 @@
 - Checks: `python tools/check_pages.py` printed `PAGES PASS: 3 pages, 12 gallery shots, ASCII guard, icon, 14 store frames, 42 captures (std/tall/wide), export preset, docs`. Shared quality gate printed `SUMMARY fails=0 warns=0`; saved report `docs/quality_gate.json`. All three pages also rendered cleanly in local headless Edge over a temporary free localhost port with 200 for pages and local assets, and now declare the local icon as favicon. Full raw M2 outputs are in `docs/M2_VERIFY.txt`.
 - Not yet done at M2: GitHub repository and remote CI, published Pages, review recording, App Store Connect app record, metadata and privacy questionnaire, build archive and upload, submission. No build or upload has been attempted at M2 close.
 
+## M3 release pipeline completed
+
+- GitHub and Pages: public repo `lm203688/bitloom`, release commit `cadc7c0fd0ecdeaa7dc971c58e1a82a1a11303b0`; `https://lm203688.github.io/bitloom/` returns HTTP 200 for index, privacy, support and web icon. Remote `bitloom-ci` run `53129120851` success; artifact `bitloom-shots` id `18397281853`, 10,516,507 bytes, not expired.
+- Review recording: review-lab `x11-demo` run `53130849035` success; artifact `x11-demo` id `18397779305`. Final `review-recording/bitloom-1.0-review-recording.mp4`: 135.1 s, 2702 frames at 20 fps, 720x1280, silent H.264 yuv420p, 1,955,888 bytes, MD5 `a0d9f01f44cb6d843890a39787f8115f`, blackdetect clean, first frame at the app coach card. Final 22-frame contact sheet and first frame inspected. ASC attachment `270fb0bf-4997-495b-a207-1094cdf1d63d` COMPLETE.
+- Archive and upload: `bitloom-ios-archive.yml` in `lm203688/followdeck-ios` run `53130403105` success, job `164525387278`, Xcode 27.3 (27C47), iOS SDK 27.3, Godot 4.8; preflight icon/ETC2/bundle/min_iOS 16.0/project-only export passed; altool upload succeeded. Artifact `bitloom-ipa` id `18397942427`, 28,191,409 bytes. IPA plist: bundle `com.lixing.compileerrorsbitloom`, version 1.0, build 1, MinimumOSVersion 16.0. Build `4cea102e-77cc-4eb2-a24a-b1ea71b25f83` version 1 VALID, usesNonExemptEncryption false, uploaded 2027-01-01T03:21:34-08:00; bound to version 1.0 with PATCH 204.
+- ASC record: App `6855079572`; bundle resource `5S2SD8637N`; version `ebaa9019-e7c9-49ae-9ee7-feacc6d31a37`; appInfo `3e358c57-9a64-4d5e-90cd-eb6e38bd3895`; version localization `e7437ff5-c057-44c3-bfcc-a1efb7ce2851`; appInfo localization `7e5f5b0b-c910-4e78-ac98-348b129c0005`; reviewDetail `01dee2e8-73b5-41d1-817d-8e788c4b34f6`. Subtitle 26, promotional text 128, keywords 86, description 1,966 ASCII chars; GAMES / GAMES_PUZZLE / GAMES_BOARD; FOUR_PLUS; copyright 2026 Xing Li; content rights DOES_NOT_USE_THIRD_PARTY_CONTENT; USD 2.99 schedule created; 14/14 screenshots COMPLETE; review notes 3,958 ASCII chars, demoAccountRequired false; Data Not Collected published; availability 175 rows with 174 on and only CHN off.
+- Submission: `6b29ef1b-6546-4718-bea8-262a6246d60d`, item `NmIyOWVmMWItNjU0Ni00NzE4LWJlYTgtMjYyYTYyNDZkNjBkfDZ8ODk5NTI2MjY4`, submitted PATCH 200 with submittedDate `2027-01-01T11:24:59.324Z`. Readback: submission WAITING_FOR_REVIEW; version appStoreState and appVersionState both WAITING_FOR_REVIEW. Binary and ASC metadata frozen.
+
 ## Next gates
 
-- M3: create public repository `lm203688/bitloom`, push, enable Pages, and verify index, privacy and support HTTP 200 plus remote CI and artifact.
-- M3: record and trim review-lab review recording; verify driver log semantically and inspect contact sheet; upload as review attachment.
-- M3: register bundle, create ASC app record, fill metadata, price, categories, age rating, screenshots, privacy questionnaire and availability; archive with Xcode 27 / iOS 27 SDK, upload Build 1, bind, submit, and read back WAITING_FOR_REVIEW.
 - While WAITING_FOR_REVIEW: freeze binary and ASC metadata; notify only on a state change or page problem.
-- On READY_FOR_SALE: notify the user with the App Store share link, back up source, 42 captures, 14 store frames, metadata, pages and releases to the BitLoom folder under the existing Windows iOS game backup root as zip plus extracted tree excluding `.git`, `.godot`, build caches and all secrets/tokens/credentials, and update backup manifest and checksum JSON. Calibrate any retrospective only with real App Store Connect data.
-- On rejection: read appStoreReviewDetail, submission items, messages and reviewer feedback, explain the cited issue in Chinese, fix and resubmit.
+- On READY_FOR_SALE: notify the user with `https://apps.apple.com/app/id6855079572`, back up source, 42 captures, 14 store frames, metadata, pages and releases to the `BitLoom` folder under the existing Windows iOS game backup root as zip plus extracted tree excluding `.git`, `.godot`, build caches and all secrets/tokens/credentials, and update backup manifest and checksum JSON. Calibrate any retrospective only with real App Store Connect data.
+- On rejection: read appStoreReviewDetail, submission items, messages and reviewer feedback, explain the cited issue in Chinese, fix and resubmit. If the submission is already in review, do not change metadata without understanding the withdrawal consequence.
 
 ## Constraints
 

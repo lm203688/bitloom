@@ -1,4 +1,6 @@
-# App Store Metadata Draft - Compile Errors: The Bit Loom
+# App Store Metadata Record - Compile Errors: The Bit Loom
+
+Status: submitted in App Store Connect version 1.0 and WAITING_FOR_REVIEW since 2027-01-01T11:24:59.324Z. App Apple ID 6855079572. No approval or launch is claimed.
 
 ## Identity
 
@@ -15,7 +17,7 @@
 - Supply: all App Store territories except China mainland (174 of 175)
 - Copyright: 2026 Xing Li
 
-## Promotional text (planned, 170 chars max)
+## Promotional text (submitted, 128 chars)
 
 Balance zeros and ones in every row and column. 90 Binairo patterns in six chapters plus 366 daily weaves, offline, no guessing.
 
@@ -54,7 +56,7 @@ Not entered for a first version (App Store Connect omits What's New on 1.0).
 
 Data Not Collected. No tracking, no third-party SDKs, no account. Local save only.
 
-## Review notes (final ASCII text planned for ASC upload)
+## Review notes (final ASCII text submitted to ASC, 3,958 chars)
 
 PURPOSE AND AUDIENCE: Compile Errors: The Bit Loom is a solo, fully offline binary parity logic puzzle for general audiences. Each frame is a 6x6, 6x8 or 8x8 loom grid holding fixed given threads and blank wells. Every row and column must finish with exactly half zeros and half ones, and no row or column may ever show three equal tokens in a row. Tapping a blank well cycles it from blank to 0, from 0 to 1, and from 1 back to blank. Each cycle step costs one tap. A given thread is fixed and never changes. A conflict marks every cell in the offending triple window or overfull line with a pale edge and a written message, for example THREE ONES IN ROW 1. or ROW 2 HAS TOO MANY ZEROS.
 
@@ -75,14 +77,17 @@ ACCESSIBILITY: All controls and tappable cells are at least 44 logical pixels at
 9. Review recording
 The review recording attached to version 1.0 is bitloom-1.0-review-recording.mp4 (portrait, silent). It shows the first-run coach; Pattern 1 with a 0 and a 1 placed, a triple conflict cue, an overflow cue, UNDO, HINT and a clean par solve with TRUE WEAVE; a 6x8 pattern, an 8x8 pattern, the pattern index, an unlocked Press Note, HOW TO PLAY, the daily weave and SETTINGS.
 
-## Screenshots (local M2 assets)
+## Screenshots (uploaded to ASC 1.0)
 
 - iPhone 6.9-inch: store/iphone-01.png through store/iphone-08.png (1320x2868). Frame 1 is Pattern 2 midway with the live tap, par and budget HUD plus the row triple cue.
 - iPad 13-inch: store/ipad-01.png through store/ipad-06.png (2064x2752). Frame 1 is Pattern 16 midway on a 6x8 frame.
 - Captures: 14 screens at 360x640, 360x780 and 480x640 in shots/, shots_tall/ and shots_wide/; contact sheets in docs/.
-- Upload status: not yet uploaded. M2 assets only; all ASC writes belong to M3.
+- Upload status: 14/14 screenshots in App Store Connect are COMPLETE (iPhone set d2238423-19d5-4157-bc30-e1e6b7f5ef07, iPad set 82992c12-d285-40f0-99ed-6e8fcf66215f).
 
 ## Build and submission record
 
-- M2 status: local release assets in preparation. Icon, 14 store frames, 12 web gallery shots, three static pages, facts table, export preset, CI and release status are being checked locally.
-- M3 status: not started. No GitHub repository, Pages deployment, review recording, App Store Connect record, archive, upload or submission exists yet. No approval or launch is claimed.
+- GitHub and Pages: public repo lm203688/bitloom, release commit cadc7c0fd0ecdeaa7dc971c58e1a82a1a11303b0, Pages https://lm203688.github.io/bitloom/ with index/privacy/support/web icon HTTP 200; remote bitloom-ci run 53129120851 success, artifact bitloom-shots id 18397281853 (10,516,507 bytes). A follow-up docs-only commit updates this record.
+- Review recording: review-lab x11-demo run 53130849035 success, artifact id 18397779305. Final review-recording/bitloom-1.0-review-recording.mp4: 135.1 s, 2702 frames, 20 fps, 720x1280 silent H.264 yuv420p, 1,955,888 bytes, MD5 a0d9f01f44cb6d843890a39787f8115f, blackdetect clean, first frame at the coach card. Uploaded as ASC attachment 270fb0bf-4997-495b-a207-1094cdf1d63d, fileName bitloom-1.0-review-recording.mp4, 1,955,888 bytes, state COMPLETE.
+- Archive: lm203688/followdeck-ios workflow bitloom-ios-archive.yml run 53130403105 success; job 164525387278 on Xcode 27.3 (27C47), iOS SDK 27.3, Godot 4.8. Artifact bitloom-ipa id 18397942427 (28,191,409 bytes), altool upload succeeded with no errors. IPA Info.plist readout: com.lixing.compileerrorsbitloom, version 1.0, build 1, MinimumOSVersion 16.0. ASC Build 4cea102e-77cc-4eb2-a24a-b1ea71b25f83 version 1 reached VALID, usesNonExemptEncryption false, uploaded 2027-01-01T03:21:34-08:00; bound to version 1.0 with PATCH 204.
+- ASC identifiers: App 6855079572; bundle resource 5S2SD8637N; version ebaa9019-e7c9-49ae-9ee7-feacc6d31a37; appInfo 3e358c57-9a64-4d5e-90cd-eb6e38bd3895; version localization e7437ff5-c057-44c3-bfcc-a1efb7ce2851; appInfo localization 7e5f5b0b-c910-4e78-ac98-348b129c0005; reviewDetail 01dee2e8-73b5-41d1-817d-8e788c4b34f6. Subtitle 26, promotional 128, keywords 86, description 1,966 ASCII chars; GAMES / GAMES_PUZZLE / GAMES_BOARD; FOUR_PLUS; copyright 2026 Xing Li; content rights DOES_NOT_USE_THIRD_PARTY_CONTENT; price schedule USD 2.99; Data Not Collected published; availability 175 rows with 174 on and only CHN off; review notes 3,958 ASCII chars, demoAccountRequired false.
+- Submission: 6b29ef1b-6546-4718-bea8-262a6246d60d, item NmIyOWVmMWItNjU0Ni00NzE4LWJlYTgtMjYyYTYyNDZkNjBkfDZ8ODk5NTI2MjY4, submittedDate 2027-01-01T11:24:59.324Z. Readback: submission state WAITING_FOR_REVIEW; version appStoreState and appVersionState WAITING_FOR_REVIEW. Binary and ASC metadata are frozen while in review.

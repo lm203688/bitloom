@@ -2,7 +2,7 @@
 
 Binairo (binary parity) logic puzzle for iPhone and iPad. Godot 4.8 / Xcode 27 iOS 27 SDK. English only, ASCII production files, fully offline, USD 2.99 premium, no ads, no in-app purchases, no accounts, no third-party SDK.
 
-Status: M1 complete and M2 complete (playable UI, save/load, UI smoke, three capture tiers, icon, 14 store frames, 12 gallery JPEGs, three static Pages-ready English pages, facts table, metadata draft, export preset, CI workflow, shared quality gate fails=0 warns=0). M3 is not started: no GitHub repository, Pages deployment, review recording, iOS archive, App Store Connect record or submission exists yet. See `docs/GDD.md` for design, formal rules, retrospective readback and milestone gates, plus `docs/M0_VERIFY.txt`, `docs/M1_VERIFY.txt` and `docs/M2_VERIFY.txt` for actual outputs.
+Status: M0, M1, M2 and M3 complete; version 1.0 is WAITING_FOR_REVIEW on the App Store with App Apple ID 6855079572 since 2027-01-01T11:24:59.324Z. Public repo `lm203688/bitloom`, Pages `https://lm203688.github.io/bitloom/` (index, privacy, support HTTP 200), remote CI run 53129120851 success, review recording attached and COMPLETE, Xcode 27.3 archive uploaded as Build 1 VALID and bound, submission 6b29ef1b-6546-4718-bea8-262a6246d60d. No approval or launch is claimed. See `docs/GDD.md` for design, formal rules, retrospective readback, M3 verification and Book 20 gates, plus `docs/M0_VERIFY.txt`, `docs/M1_VERIFY.txt`, `docs/M2_VERIFY.txt`, `RELEASE_STATUS.md` and `docs/APP_STORE_METADATA_DRAFT.md`.
 
 ## Files
 
@@ -52,6 +52,9 @@ python <path-to>/godot_quality_gate.py . --json docs/quality_gate.json
 
 Expected results: `GEN OK`, `SELFTEST OK`, `VERIFY OK`, `RULE CHECKS: 280500 assertions, 0 failures`, `RULE TEST PASS`, `UI CHECKS: 35918 assertions, 0 failures`, `UI TEST PASS`, `CAPTURE DONE std`, `CAPTURE DONE tall`, `CAPTURE DONE wide`, `PAGES PASS: 3 pages, 12 gallery shots, ASCII guard, icon, 14 store frames, 42 captures (std/tall/wide), export preset, docs`, and quality gate `SUMMARY fails=0 warns=0`.
 
-## Not in M2
+## M3 submission state
 
-No public GitHub repository, remote CI artifact, GitHub Pages URL, review recording, App Store Connect record, archive, uploaded build or review submission. These are M3 work.
+- Release repo commit `cadc7c0fd0ecdeaa7dc971c58e1a82a1a11303b0`; later docs-only commits update this record. Pages index, privacy, support and icon return HTTP 200. Remote CI run `53129120851` success with artifact `bitloom-shots` (10,516,507 bytes).
+- Review-lab run `53130849035` success; final `review-recording/bitloom-1.0-review-recording.mp4` is 135.1 s, 720x1280, 20 fps, 2702 frames, silent H.264, 1,955,888 bytes, MD5 `a0d9f01f44cb6d843890a39787f8115f`; ASC attachment `270fb0bf-4997-495b-a207-1094cdf1d63d` COMPLETE.
+- Xcode 27.3 archive/upload run `53130403105` success; Build `4cea102e-77cc-4eb2-a24a-b1ea71b25f83` version 1 VALID with MinimumOSVersion 16.0 in the IPA plist and usesNonExemptEncryption false, bound to version 1.0.
+- Version `ebaa9019-e7c9-49ae-9ee7-feacc6d31a37` and submission `6b29ef1b-6546-4718-bea8-262a6246d60d` read back WAITING_FOR_REVIEW. In-review binary and ASC metadata are frozen; local docs updates do not touch App Store Connect.
